@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>UHV-I Notebook — Nulu Likith Surya Karthik</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & Lora -->
@@ -64,11 +64,58 @@
       color: var(--charcoal);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      overflow-wrap: break-word;
+      scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    /* Minimum Comfortable Touch Targets */
+    :root { --target-size: 28px; }
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+    :where(.touch-target, #drawer-open, #drawer-close, .drawer-nav-btn, .subtab-btn, .mobile-step-btn) {
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+    }
+
+    /* Subtle Scroll Progress Bar (Top Edge) */
+    #scroll-progress {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 60;
+      background: linear-gradient(90deg, #A66E4E 0%, #C89328 50%, #5E7461 100%);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        @keyframes grow-progress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+        #scroll-progress {
+          animation: grow-progress auto linear;
+          animation-timeline: scroll();
+        }
+      }
     }
 
     /* ===================================================================== */
-    /* CALM LIVING MOTION BACKGROUND (SAME WARM OFF-WHITE PALETTE)           */
+    /* CALM LIVING MOTION BACKGROUND (ENHANCED WARM OFF-WHITE PALETTE)       */
     /* ===================================================================== */
     #motion-bg {
       position: fixed;
@@ -82,54 +129,86 @@
     .bg-blob {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(78px);
-      opacity: 0.72;
+      filter: blur(74px);
+      opacity: 0.82;
       will-change: transform;
     }
 
     .blob-sand {
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, #EFE6D8 0%, rgba(239, 230, 216, 0) 72%);
-      top: -120px;
-      left: -100px;
-      animation: driftOne 28s ease-in-out infinite alternate;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, #EDE0CC 0%, rgba(237, 224, 204, 0) 70%);
+      top: -140px;
+      left: -120px;
     }
 
     .blob-terracotta {
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, #F2E2D6 0%, rgba(242, 226, 214, 0) 72%);
-      top: 34%;
-      right: -130px;
-      animation: driftTwo 34s ease-in-out infinite alternate;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, #F2DAC8 0%, rgba(242, 218, 200, 0) 70%);
+      top: 30%;
+      right: -140px;
     }
 
     .blob-sage {
-      width: 540px;
-      height: 540px;
-      background: radial-gradient(circle, #E6ECE6 0%, rgba(230, 236, 230, 0) 72%);
-      bottom: -140px;
-      left: 18%;
-      animation: driftThree 30s ease-in-out infinite alternate;
+      width: 580px;
+      height: 580px;
+      background: radial-gradient(circle, #DCE8DD 0%, rgba(220, 232, 221, 0) 70%);
+      bottom: -150px;
+      left: 16%;
+    }
+
+    .blob-plum {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, #EEDFE4 0%, rgba(238, 223, 228, 0) 72%);
+      top: 12%;
+      left: 42%;
+      opacity: 0.55;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .blob-sand { animation: driftOne 22s ease-in-out infinite alternate; }
+      .blob-terracotta { animation: driftTwo 26s ease-in-out infinite alternate; }
+      .blob-sage { animation: driftThree 24s ease-in-out infinite alternate; }
+      .blob-plum { animation: driftFour 19s ease-in-out infinite alternate; }
     }
 
     @keyframes driftOne {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(65px, 45px) scale(1.06); }
-      100% { transform: translate(25px, 95px) scale(0.96); }
+      50% { transform: translate(85px, 60px) scale(1.09); }
+      100% { transform: translate(35px, 115px) scale(0.95); }
     }
 
     @keyframes driftTwo {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-70px, -40px) scale(1.08); }
-      100% { transform: translate(-30px, 60px) scale(0.95); }
+      50% { transform: translate(-90px, -55px) scale(1.11); }
+      100% { transform: translate(-40px, 75px) scale(0.94); }
     }
 
     @keyframes driftThree {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(55px, -55px) scale(1.05); }
-      100% { transform: translate(-45px, -20px) scale(0.97); }
+      50% { transform: translate(70px, -70px) scale(1.08); }
+      100% { transform: translate(-55px, -25px) scale(0.96); }
+    }
+
+    @keyframes driftFour {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-65px, 55px) scale(1.12); }
+      100% { transform: translate(55px, -30px) scale(0.92); }
+    }
+
+    body.motion-paused .bg-blob,
+    body.motion-paused .ambient-ring,
+    body.motion-paused .pulse-dot,
+    body.motion-paused .node-ripple,
+    body.motion-paused .band-shimmer,
+    body.motion-paused .floating-chip {
+      animation-play-state: paused !important;
+    }
+
+    body.motion-paused #silk-canvas {
+      opacity: 0.35;
     }
 
     #silk-canvas {
@@ -146,30 +225,362 @@
       z-index: 1;
     }
 
-    /* Frosted Warm Card Surface */
+    /* Frosted Warm Card Surface with Interactive Sheen & Spring Lift */
     .warm-card {
-      background-color: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      position: relative;
+      background-color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--sand-border);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.25s ease;
     }
 
-    .warm-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px -14px rgba(44, 40, 37, 0.14),
-                  0 4px 10px -6px rgba(166, 110, 78, 0.10);
-      border-color: #D8CBB9;
+    .warm-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(166, 110, 78, 0.11), transparent 62%);
+      transition: opacity 0.28s ease;
     }
 
-    /* Safe Scroll Reveal: Visible by default so content is never trapped invisible */
+    @media (hover: hover) and (pointer: fine) {
+      .warm-card:hover {
+        transform: translateY(-3px) perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        box-shadow: 0 18px 34px -18px rgba(44, 40, 37, 0.18),
+                    0 6px 14px -8px rgba(166, 110, 78, 0.14);
+        border-color: #D5C5B0;
+      }
+      .warm-card:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* Keep tilt flat on STRIDER 3D studio / table / graph containers */
+    .warm-card.no-tilt:hover {
+      transform: none;
+    }
+    .warm-card.no-tilt::before {
+      display: none;
+    }
+
+    /* Tactile Spring Press on Buttons */
+    button:active:not(:disabled),
+    a.pill-action:active {
+      transform: scale(0.97);
+    }
+
+    /* Floating Accent Ring & Chips */
+    .ambient-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1px solid rgba(166, 110, 78, 0.20);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .ambient-ring {
+        animation: ringFloat 12s ease-in-out infinite alternate;
+      }
+      .floating-chip {
+        animation: chipBob 5.5s ease-in-out infinite alternate;
+      }
+      .node-ripple {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: rippleOut 2.2s ease-out infinite;
+      }
+      .band-shimmer {
+        animation: bandPulse 3.4s ease-in-out infinite;
+      }
+    }
+
+    @keyframes ringFloat {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate(12px, -10px) scale(1.06); opacity: 0.85; }
+      100% { transform: translate(-8px, 10px) scale(0.97); opacity: 0.45; }
+    }
+
+    @keyframes chipBob {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-4px); }
+    }
+
+    @keyframes rippleOut {
+      0% { transform: scale(1); opacity: 0.72; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+
+    @keyframes bandPulse {
+      0%, 100% { filter: drop-shadow(0 6px 14px rgba(166, 60, 28, 0.20)); }
+      50% { filter: drop-shadow(0 10px 22px rgba(212, 72, 31, 0.36)); }
+    }
+
+    /* Native Navigation Drawer (Swipeable CSS Scroll-Snap + Top Layer Dialog) */
+    .Drawer {
+      --drawer-width: min(21rem, 84dvw, 100dvw - 24px);
+      --drawer-backdrop: 0;
+      inset: 0;
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      overflow: visible;
+    }
+
+    .Drawer::backdrop {
+      background: rgba(44, 40, 37, 0.65);
+      opacity: calc(var(--drawer-backdrop) * 0.72);
+      backdrop-filter: blur(calc(var(--drawer-backdrop) * 4px));
+    }
+
+    .Drawer-scroller {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--drawer-width) 100%;
+      overflow-x: scroll;
+      overscroll-behavior: none;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+    }
+
+    .Drawer-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .Drawer-scroller {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .Drawer-scroller::after {
+      content: '';
+      scroll-snap-align: end;
+      scroll-initial-target: nearest;
+    }
+
+    .Drawer-sheet {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100svh;
+      background: rgba(250, 248, 245, 0.98);
+      border-right: 1px solid var(--sand-border);
+      box-shadow: 24px 0 60px -24px rgba(44, 40, 37, 0.32);
+      color: var(--charcoal);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scroll-snap-align: start;
+      scrollbar-width: none;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+    }
+
+    .Drawer-sheet::-webkit-scrollbar {
+      display: none;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .Drawer {
+        timeline-scope: --drawer-fade;
+        animation: fade-drawer-backdrop linear both;
+        animation-timeline: --drawer-fade;
+      }
+      .Drawer-scroller {
+        scroll-timeline: --drawer-fade x;
+      }
+      @property --drawer-backdrop {
+        syntax: '<number>';
+        inherits: true;
+        initial-value: 0;
+      }
+      @keyframes fade-drawer-backdrop {
+        0% { --drawer-backdrop: 1; }
+        100% { --drawer-backdrop: 0; }
+      }
+    }
+
+    /* Animated Hamburger Icon */
+    .hamburger-line {
+      transform-origin: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    #drawer-open[aria-expanded="true"] .hamburger-top {
+      transform: translateY(5px) rotate(45deg);
+    }
+    #drawer-open[aria-expanded="true"] .hamburger-mid {
+      opacity: 0;
+      transform: scaleX(0.4);
+    }
+    #drawer-open[aria-expanded="true"] .hamburger-bot {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    /* SPA Page Section Views + Directional Motion */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.is-active {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .page-section.is-active.enter-forward {
+        animation: sectionInRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .page-section.is-active.enter-backward {
+        animation: sectionInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .page-section.is-active .stagger-in {
+        animation: cardRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      }
+      .subpanel.is-active {
+        animation: panelPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    }
+
+    @keyframes sectionInRight {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes sectionInLeft {
+      from { opacity: 0; transform: translateX(-28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes panelPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Native View Transitions (Directional Section Switching) */
+    @media (prefers-reduced-motion: no-preference) {
+      ::view-transition-group(root) {
+        animation-duration: 0.36s;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      html:active-view-transition-type(forward)::view-transition-old(root) {
+        animation-name: vt-out-left;
+      }
+      html:active-view-transition-type(forward)::view-transition-new(root) {
+        animation-name: vt-in-right;
+      }
+      html:active-view-transition-type(backward)::view-transition-old(root) {
+        animation-name: vt-out-right;
+      }
+      html:active-view-transition-type(backward)::view-transition-new(root) {
+        animation-name: vt-in-left;
+      }
+      @keyframes vt-out-left {
+        to { opacity: 0; transform: translateX(-36px); }
+      }
+      @keyframes vt-in-right {
+        from { opacity: 0; transform: translateX(36px); }
+      }
+      @keyframes vt-out-right {
+        to { opacity: 0; transform: translateX(36px); }
+      }
+      @keyframes vt-in-left {
+        from { opacity: 0; transform: translateX(-36px); }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(root) {
+        animation: none !important;
+      }
+    }
+
+    /* Segmented Sub-Tab Bars with Sliding Pill Indicator */
+    .subtab-track {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border-radius: 9999px;
+      background: rgba(239, 234, 226, 0.72);
+      border: 1px solid var(--sand-border);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .subtab-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subtab-pill-indicator {
+      position: absolute;
+      top: 0.25rem;
+      bottom: 0.25rem;
+      left: 0;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(216, 203, 185, 0.8);
+      box-shadow: 0 4px 12px -6px rgba(44, 40, 37, 0.18);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .subtab-btn {
+      position: relative;
+      z-index: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.22s ease;
+    }
+
+    .subpanel {
+      display: none;
+    }
+
+    .subpanel.is-active {
+      display: block;
+    }
+
+    /* Drawer Nav Active State */
+    .drawer-nav-btn {
+      transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, color 0.22s ease;
+    }
+
+    .drawer-nav-btn.is-active {
+      background: rgba(166, 110, 78, 0.12);
+      border-color: rgba(166, 110, 78, 0.45);
+      color: var(--charcoal);
+    }
+
+    .drawer-nav-btn.is-active .drawer-num {
+      background: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    /* Safe Scroll Reveal */
     .reveal {
       opacity: 1;
       transform: translateY(0);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
@@ -183,10 +594,11 @@
       transform: translateY(0);
     }
 
-    /* Sliding Nav Indicator */
-    #nav-indicator {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Mobile Bottom Quick-Step Bar */
+    #mobile-bottom-nav {
+      padding-bottom: max(0.6rem, env(safe-area-inset-bottom, 0px));
+      padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+      padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
     }
 
     /* Smooth Expandable Drawer via CSS Grid */
@@ -406,7 +818,7 @@
       }
     }
 
-    /* Print / PDF Readiness */
+    /* Print / PDF Readiness — Show ALL sections & sub-panels when exporting */
     @media print {
       * {
         -webkit-print-color-adjust: exact !important;
@@ -418,8 +830,27 @@
       }
 
       #motion-bg,
-      .no-print {
+      #scroll-progress,
+      .no-print,
+      .Drawer,
+      #mobile-bottom-nav {
         display: none !important;
+      }
+
+      .page-section,
+      .subpanel {
+        display: block !important;
+        animation: none !important;
+        margin-bottom: 2.5rem !important;
+      }
+
+      .page-section + .page-section {
+        break-before: page;
+      }
+
+      #compare-graphs-drawer {
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
       }
 
       .reveal,
@@ -445,111 +876,231 @@
     }
   </style>
 </head>
-<body id="top" class="min-h-screen selection:bg-terracotta/15 selection:text-charcoal">
+<body id="top" class="min-h-screen selection:bg-terracotta/15 selection:text-charcoal pb-20 md:pb-0">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Calm Living Motion Background (Fixed, Non-Interactive, Same Warm Palette) -->
   <div id="motion-bg" aria-hidden="true">
     <div class="bg-blob blob-sand"></div>
     <div class="bg-blob blob-terracotta"></div>
     <div class="bg-blob blob-sage"></div>
+    <div class="bg-blob blob-plum"></div>
     <canvas id="silk-canvas"></canvas>
   </div>
+
+  <!-- Native Swipeable Hamburger Navigation Drawer (<dialog> Top Layer) -->
+  <dialog class="Drawer no-print" id="nav-drawer" aria-label="Notebook sections menu">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Primary sections">
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 border-b border-sandBorder flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-terracotta">UHV-I Notebook</p>
+            <p class="font-serif text-base font-semibold text-charcoal truncate">Nulu Likith Surya Karthik</p>
+          </div>
+          <button
+            id="drawer-close"
+            type="button"
+            aria-label="Close navigation menu"
+            autofocus
+            class="w-10 h-10 rounded-full border border-sandBorder bg-surface text-charcoal hover:border-terracotta hover:text-terracotta transition-colors flex items-center justify-center shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drawer Section Links -->
+        <div class="px-3.5 py-4 space-y-2 overflow-y-auto">
+          <p class="px-2 text-[10px] font-bold uppercase tracking-widest text-muted mb-2">Sections</p>
+
+          <button type="button" data-section-target="section-intro" class="drawer-nav-btn is-active w-full text-left px-3 py-3 rounded-2xl border border-sandBorder bg-surface/80 flex items-center gap-3 hover:border-terracotta/50">
+            <span class="drawer-num w-8 h-8 rounded-xl bg-sand text-charcoal text-xs font-bold flex items-center justify-center shrink-0 transition-colors">01</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold text-charcoal leading-tight">Introduction to Student</span>
+              <span class="block text-[11px] text-muted mt-0.5 truncate">Personal profile &amp; background</span>
+            </span>
+          </button>
+
+          <button type="button" data-section-target="section-faculty" class="drawer-nav-btn w-full text-left px-3 py-3 rounded-2xl border border-sandBorder bg-surface/80 flex items-center gap-3 hover:border-terracotta/50">
+            <span class="drawer-num w-8 h-8 rounded-xl bg-sand text-charcoal text-xs font-bold flex items-center justify-center shrink-0 transition-colors">02</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold text-charcoal leading-tight">Faculty Introduction</span>
+              <span class="block text-[11px] text-muted mt-0.5 truncate">Mentor details &amp; UHV-I notes</span>
+            </span>
+          </button>
+
+          <button type="button" data-section-target="section-assignments" class="drawer-nav-btn w-full text-left px-3 py-3 rounded-2xl border border-sandBorder bg-surface/80 flex items-center gap-3 hover:border-terracotta/50">
+            <span class="drawer-num w-8 h-8 rounded-xl bg-sand text-charcoal text-xs font-bold flex items-center justify-center shrink-0 transition-colors">03</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold text-charcoal leading-tight">Home Assignments</span>
+              <span class="block text-[11px] text-muted mt-0.5 truncate">Peers, aspirations, concerns &amp; matrix</span>
+            </span>
+          </button>
+
+          <button type="button" data-section-target="section-goal" class="drawer-nav-btn w-full text-left px-3 py-3 rounded-2xl border border-sandBorder bg-surface/80 flex items-center gap-3 hover:border-terracotta/50">
+            <span class="drawer-num w-8 h-8 rounded-xl bg-sand text-charcoal text-xs font-bold flex items-center justify-center shrink-0 transition-colors">04</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold text-charcoal leading-tight">Human Goal &amp; Graphs</span>
+              <span class="block text-[11px] text-muted mt-0.5 truncate">Interactive trajectory &amp; slide compare</span>
+            </span>
+          </button>
+
+          <button type="button" data-section-target="section-fulfilling" class="drawer-nav-btn w-full text-left px-3 py-3 rounded-2xl border border-sandBorder bg-surface/80 flex items-center gap-3 hover:border-terracotta/50">
+            <span class="drawer-num w-8 h-8 rounded-xl bg-sand text-charcoal text-xs font-bold flex items-center justify-center shrink-0 transition-colors">05</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold text-charcoal leading-tight">Fulfilling Life</span>
+              <span class="block text-[11px] text-muted mt-0.5 truncate">Resolutions, habits &amp; 4-step alignment</span>
+            </span>
+          </button>
+
+          <button type="button" data-section-target="section-strider" class="drawer-nav-btn w-full text-left px-3 py-3 rounded-2xl border border-sandBorder bg-surface/80 flex items-center gap-3 hover:border-terracotta/50">
+            <span class="drawer-num w-8 h-8 rounded-xl bg-sand text-charcoal text-xs font-bold flex items-center justify-center shrink-0 transition-colors">06</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold text-charcoal leading-tight">STRIDER 3D Buggy</span>
+              <span class="block text-[11px] text-muted mt-0.5 truncate">Interactive autonomous rover explorer</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Drawer Footer Utilities -->
+        <div class="px-4 py-4 border-t border-sandBorder bg-surfaceSoft/90 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              id="drawer-toggle-all-btn"
+              type="button"
+              class="px-3 py-2 text-xs font-semibold rounded-xl border border-sandBorder bg-surface text-charcoal hover:border-terracotta hover:text-terracotta transition-colors"
+            >
+              Expand Notes
+            </button>
+            <button
+              id="drawer-motion-btn"
+              type="button"
+              class="px-3 py-2 text-xs font-semibold rounded-xl border border-sage/35 bg-sage/10 text-sage hover:bg-sage hover:text-white transition-colors"
+            >
+              Pause Motion
+            </button>
+          </div>
+          <button
+            id="drawer-print-btn"
+            type="button"
+            class="w-full px-4 py-2.5 text-xs font-semibold rounded-xl bg-terracotta text-white hover:bg-terracotta/90 transition-colors flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Print / Save Full PDF</span>
+          </button>
+          <p class="text-[10px] text-center text-muted">Swipe left or press Esc to close</p>
+        </div>
+      </nav>
+    </div>
+  </dialog>
 
   <!-- Foreground Content Layer -->
   <div class="content-layer">
 
-    <!-- Sticky Minimal Navigation Bar -->
-    <header class="no-print sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-sandBorder">
-      <nav class="max-w-5xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
-        <!-- 6 Section Links with Sliding Underline -->
-        <div class="relative flex items-center gap-1 sm:gap-3.5 overflow-x-auto max-w-full pb-0.5" id="nav-tabs" role="tablist">
+    <!-- Compact Mobile-First Sticky Header with Hamburger Trigger -->
+    <header class="no-print sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-sandBorder" style="padding-top: env(safe-area-inset-top, 0px);">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <!-- Left: Hamburger Menu Button + Current Section Label -->
+        <div class="flex items-center gap-2.5 min-w-0">
           <button
-            data-target="section-intro"
-            role="tab"
-            aria-selected="true"
-            class="nav-btn relative px-2 py-2 text-xs sm:text-sm font-semibold text-terracotta transition-colors focus:outline-none whitespace-nowrap"
+            id="drawer-open"
+            type="button"
+            aria-label="Open sections menu"
+            aria-expanded="false"
+            aria-controls="nav-drawer"
+            class="w-11 h-11 rounded-2xl border border-sandBorder bg-surface/95 text-charcoal hover:border-terracotta hover:text-terracotta shadow-sm transition-colors flex items-center justify-center shrink-0"
           >
-            Introduction to Student
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line class="hamburger-line hamburger-top" x1="4" y1="7" x2="20" y2="7" />
+              <line class="hamburger-line hamburger-mid" x1="4" y1="12" x2="20" y2="12" />
+              <line class="hamburger-line hamburger-bot" x1="4" y1="17" x2="20" y2="17" />
+            </svg>
           </button>
-          <button
-            data-target="section-faculty"
-            role="tab"
-            aria-selected="false"
-            class="nav-btn relative px-2 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal transition-colors focus:outline-none whitespace-nowrap"
-          >
-            Faculty Introduction
-          </button>
-          <button
-            data-target="section-assignments"
-            role="tab"
-            aria-selected="false"
-            class="nav-btn relative px-2 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal transition-colors focus:outline-none whitespace-nowrap"
-          >
-            Home Assignments
-          </button>
-          <button
-            data-target="section-goal"
-            role="tab"
-            aria-selected="false"
-            class="nav-btn relative px-2 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal transition-colors focus:outline-none whitespace-nowrap"
-          >
-            Human Goal
-          </button>
-          <button
-            data-target="section-fulfilling"
-            role="tab"
-            aria-selected="false"
-            class="nav-btn relative px-2 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal transition-colors focus:outline-none whitespace-nowrap"
-          >
-            Fulfilling Life
-          </button>
-          <button
-            data-target="section-strider"
-            role="tab"
-            aria-selected="false"
-            class="nav-btn relative px-2 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal transition-colors focus:outline-none whitespace-nowrap"
-          >
-            STRIDER 3D
-          </button>
-          <span
-            id="nav-indicator"
-            class="absolute bottom-0 left-0 h-0.5 bg-terracotta rounded-full pointer-events-none"
-          ></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="header-section-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-md bg-terracotta/12 text-terracotta shrink-0">01/06</span>
+              <span class="text-[11px] font-medium text-muted hidden sm:inline">UHV-I Notebook</span>
+            </div>
+            <p id="header-section-title" class="font-serif text-sm sm:text-base font-semibold text-charcoal truncate leading-tight">
+              Introduction to Student
+            </p>
+          </div>
         </div>
 
-        <!-- Global Utility Buttons -->
-        <div class="flex items-center gap-2 shrink-0">
+        <!-- Right: Compact Action Buttons -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            id="motion-toggle-btn"
+            type="button"
+            aria-label="Pause background motion"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full border border-sage/35 bg-sage/10 text-sage hover:bg-sage hover:text-white transition-colors"
+          >
+            <span id="motion-dot" class="w-2 h-2 rounded-full bg-sage"></span>
+            <span id="motion-label">Pause Motion</span>
+          </button>
           <button
             id="toggle-all-btn"
             type="button"
-            class="px-3 py-1.5 text-xs font-semibold rounded-full border border-sandBorder bg-surface/90 text-charcoal hover:border-terracotta hover:text-terracotta transition-colors"
+            class="touch-target px-3 py-1.5 text-xs font-semibold rounded-full border border-sandBorder bg-surface/95 text-charcoal hover:border-terracotta hover:text-terracotta transition-colors"
           >
-            Expand All
+            Expand
           </button>
           <button
             id="print-btn"
             type="button"
-            class="px-3 py-1.5 text-xs font-semibold rounded-full bg-terracotta text-white hover:bg-terracotta/90 transition-colors"
+            class="touch-target px-3 py-1.5 text-xs font-semibold rounded-full bg-terracotta text-white hover:bg-terracotta/90 transition-colors"
           >
-            Print / PDF
+            PDF
           </button>
         </div>
-      </nav>
+      </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-24">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-11">
 
       <!-- =================================================================== -->
       <!-- SECTION 1: INTRODUCTION TO STUDENT                                  -->
       <!-- =================================================================== -->
-      <section id="section-intro" class="scroll-mt-24 space-y-6">
-        <div class="reveal border-b border-sandBorder pb-4">
-          <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight">
-            Introduction to Student
-          </h1>
-          <p class="text-sm text-muted mt-1.5">
-            Specific personal introduction without relying on adjectives.
-          </p>
+      <section id="section-intro" class="page-section is-active space-y-6" data-section-idx="0" data-section-label="Introduction to Student">
+        <div class="relative overflow-hidden warm-card rounded-3xl p-6 sm:p-8">
+          <div class="ambient-ring w-44 h-44 -top-16 -right-12" aria-hidden="true"></div>
+          <div class="ambient-ring w-28 h-28 -bottom-10 right-24" style="animation-delay:-4s;" aria-hidden="true"></div>
+          <div class="relative space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="floating-chip inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-terracotta/12 text-terracotta border border-terracotta/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                Universal Human Values — I
+              </span>
+              <span class="floating-chip inline-flex items-center px-3 py-1 text-[11px] font-semibold rounded-full bg-sage/12 text-sage border border-sage/20" style="animation-delay:-2s;">
+                Interactive Notebook
+              </span>
+            </div>
+            <div>
+              <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-charcoal tracking-tight leading-[1.12]">
+                Introduction to Student
+              </h1>
+              <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl leading-relaxed">
+                Specific personal introduction without relying on adjectives — organized into clean, interactive sections.
+              </p>
+            </div>
+            <div class="no-print flex flex-wrap gap-2 pt-1">
+              <button type="button" data-jump-section="section-assignments" class="pill-action px-3.5 py-2 text-xs font-semibold rounded-full bg-terracotta text-white hover:bg-terracotta/90 transition-colors">
+                Home Assignments →
+              </button>
+              <button type="button" data-jump-section="section-goal" class="pill-action px-3.5 py-2 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-charcoal hover:border-sage hover:text-sage transition-colors">
+                Human Goal Graphs
+              </button>
+              <button type="button" data-jump-section="section-strider" class="pill-action px-3.5 py-2 text-xs font-semibold rounded-full border border-sage/35 bg-sage/10 text-sage hover:bg-sage hover:text-white transition-colors">
+                Launch STRIDER 3D
+              </button>
+            </div>
+          </div>
         </div>
 
         <div id="intro-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -560,13 +1111,14 @@
       <!-- =================================================================== -->
       <!-- SECTION 2: FACULTY INTRODUCTION                                     -->
       <!-- =================================================================== -->
-      <section id="section-faculty" class="scroll-mt-24 space-y-6">
-        <div class="reveal border-b border-sandBorder pb-4 flex flex-wrap items-end justify-between gap-3">
+      <section id="section-faculty" class="page-section space-y-6" data-section-idx="1" data-section-label="Faculty Introduction">
+        <div class="border-b border-sandBorder pb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Section 02</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight mt-0.5">
               Faculty Introduction
             </h2>
-            <p class="text-sm text-muted mt-1.5">
+            <p class="text-sm text-muted mt-1">
               Course mentor for Universal Human Values (UHV-I).
             </p>
           </div>
@@ -574,14 +1126,14 @@
             <button
               id="edit-faculty-btn"
               type="button"
-              class="px-3.5 py-1.5 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-charcoal hover:border-terracotta hover:text-terracotta transition-colors"
+              class="touch-target px-3.5 py-1.5 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-charcoal hover:border-terracotta hover:text-terracotta transition-colors"
             >
               Edit Profile Notes
             </button>
             <button
               id="reset-faculty-btn"
               type="button"
-              class="hidden px-3 py-1.5 text-xs font-semibold rounded-full border border-terracotta/30 bg-terracotta/10 text-terracotta hover:bg-terracotta hover:text-white transition-colors"
+              class="hidden touch-target px-3 py-1.5 text-xs font-semibold rounded-full border border-terracotta/30 bg-terracotta/10 text-terracotta hover:bg-terracotta hover:text-white transition-colors"
             >
               Reset Default
             </button>
@@ -589,29 +1141,41 @@
         </div>
 
         <div id="faculty-wrapper" class="space-y-5">
-          <!-- Profile Header Card -->
-          <div class="reveal warm-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-terracotta/12 border border-terracotta/25 text-terracotta font-serif text-xl sm:text-2xl font-semibold flex items-center justify-center shrink-0">
-                RK
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
-                    Radha Karampudi
-                  </h3>
-                  <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sage/15 text-sage">
-                    Ph. D.
-                  </span>
+          <!-- Profile Header Card with Integrated Role & Takeaways Buttons -->
+          <div class="warm-card rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div class="flex items-center gap-4">
+                <div class="floating-chip w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-terracotta/12 border border-terracotta/25 text-terracotta font-serif text-xl sm:text-2xl font-semibold flex items-center justify-center shrink-0">
+                  RK
                 </div>
-                <p class="text-sm font-medium text-muted mt-0.5">
-                  Assistant Professor · GITAM School of Computer Science and Engineering, Hyderabad
-                </p>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                      Radha Karampudi
+                    </h3>
+                    <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sage/15 text-sage">
+                      Ph. D.
+                    </span>
+                  </div>
+                  <p class="text-sm font-medium text-muted mt-0.5">
+                    Assistant Professor · GITAM School of Computer Science and Engineering, Hyderabad
+                  </p>
+                </div>
+              </div>
+
+              <!-- Academic & Social Media Links -->
+              <div id="faculty-social-links" class="flex flex-wrap items-center gap-2">
+                <!-- Populated via JS -->
               </div>
             </div>
 
-            <!-- Academic & Social Media Links -->
-            <div id="faculty-social-links" class="flex flex-wrap items-center gap-2">
+            <!-- Integrated Action Buttons Replacing Duplicate Drawer Cards -->
+            <div id="faculty-inline-actions" class="pt-4 border-t border-sandBorder flex flex-wrap gap-2">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Expandable Inline Role & Takeaways Drawers -->
+            <div id="faculty-drawers" class="space-y-3">
               <!-- Populated via JS -->
             </div>
           </div>
@@ -640,30 +1204,48 @@
           <div id="faculty-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Populated via JS -->
           </div>
-
-          <!-- Expandable UHV-I Role & Takeaways Drawers -->
-          <div id="faculty-drawers" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Populated via JS -->
-          </div>
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- SECTION 3: HOME ASSIGNMENTS                                         -->
+      <!-- SECTION 3: HOME ASSIGNMENTS (BUTTON-SWITCHED SUB-PANELS)            -->
       <!-- =================================================================== -->
-      <section id="section-assignments" class="scroll-mt-24 space-y-12">
-        <div class="reveal border-b border-sandBorder pb-4">
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight">
-            Home Assignments
-          </h2>
-          <p class="text-sm text-muted mt-1.5">
-            Personal reflections on batch mates, aspirations, achievements, and concerns.
-          </p>
+      <section id="section-assignments" class="page-section space-y-6" data-section-idx="2" data-section-label="Home Assignments">
+        <div class="border-b border-sandBorder pb-4 space-y-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Section 03</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight mt-0.5">
+              Home Assignments
+            </h2>
+            <p class="text-sm text-muted mt-1">
+              Choose a tab below to explore batch mates, aspirations, achievements, concerns, and the connections matrix.
+            </p>
+          </div>
+
+          <!-- Single Sliding-Pill Tab Switcher -->
+          <div class="no-print subtab-track" id="assignments-tabs" role="tablist" aria-label="Home Assignments parts">
+            <span class="subtab-pill-indicator" id="assignments-pill-indicator" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" data-subtab="assign-mates" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold text-charcoal">
+              1.1 Batch Mates
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subtab="assign-aeh" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal">
+              1.2 Aspirations
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subtab="assign-ach" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal">
+              1.3 Achievements
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subtab="assign-concerns" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal">
+              1.4 Concerns
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subtab="assign-matrix" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal">
+              Summary Matrix
+            </button>
+          </div>
         </div>
 
         <!-- 1.1 Batch Mates -->
-        <div class="space-y-4">
-          <div class="reveal">
+        <div id="assign-mates" class="subpanel is-active space-y-4">
+          <div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
               1.1 Batch Mates Introduction
             </h3>
@@ -677,8 +1259,8 @@
         </div>
 
         <!-- 1.2 Aspirations, Expectations & Hopes -->
-        <div class="space-y-4">
-          <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div id="assign-aeh" class="subpanel space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                 1.2 Aspirations, Family Expectations &amp; National Hopes
@@ -688,16 +1270,16 @@
               </p>
             </div>
             <div id="aeh-filters" class="no-print flex flex-wrap gap-1.5">
-              <button type="button" data-filter="all" class="filter-pill active px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
+              <button type="button" data-filter="all" class="filter-pill active touch-target px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
                 All
               </button>
-              <button type="button" data-filter="Personal Aspirations" class="filter-pill px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
+              <button type="button" data-filter="Personal Aspirations" class="filter-pill touch-target px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
                 Personal
               </button>
-              <button type="button" data-filter="Family & Friends" class="filter-pill px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
+              <button type="button" data-filter="Family & Friends" class="filter-pill touch-target px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
                 Family &amp; Friends
               </button>
-              <button type="button" data-filter="National Hopes" class="filter-pill px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
+              <button type="button" data-filter="National Hopes" class="filter-pill touch-target px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
                 Nation
               </button>
             </div>
@@ -708,8 +1290,8 @@
         </div>
 
         <!-- 1.3 Life Achievements -->
-        <div class="space-y-4">
-          <div class="reveal">
+        <div id="assign-ach" class="subpanel space-y-4">
+          <div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
               1.3 Life Achievements
             </h3>
@@ -723,8 +1305,8 @@
         </div>
 
         <!-- 1.4 Concerns, Fears, Confusions & Questions -->
-        <div class="space-y-4">
-          <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div id="assign-concerns" class="subpanel space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
                 1.4 Concerns, Fears, Confusions &amp; Open Questions
@@ -734,19 +1316,19 @@
               </p>
             </div>
             <div id="concerns-filters" class="no-print flex flex-wrap gap-1.5">
-              <button type="button" data-filter="all" class="filter-pill active px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
+              <button type="button" data-filter="all" class="filter-pill active touch-target px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
                 All
               </button>
-              <button type="button" data-filter="Concerns" class="filter-pill px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
+              <button type="button" data-filter="Concerns" class="filter-pill touch-target px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
                 Concerns
               </button>
-              <button type="button" data-filter="Fears" class="filter-pill px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
+              <button type="button" data-filter="Fears" class="filter-pill touch-target px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
                 Fears
               </button>
-              <button type="button" data-filter="Confusions" class="filter-pill px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
+              <button type="button" data-filter="Confusions" class="filter-pill touch-target px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
                 Confusions
               </button>
-              <button type="button" data-filter="Questions" class="filter-pill px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
+              <button type="button" data-filter="Questions" class="filter-pill touch-target px-3 py-1 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted">
                 Questions
               </button>
             </div>
@@ -756,26 +1338,26 @@
           </div>
         </div>
 
-        <!-- Interactive 3-Column Summary Table -->
-        <div class="space-y-3">
-          <div class="reveal">
+        <!-- Interactive Summary Connections Matrix -->
+        <div id="assign-matrix" class="subpanel space-y-3">
+          <div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
-              Summary Overview — Aspirations, Achievements &amp; Concerns
+              Summary Connections Matrix
             </h3>
             <p class="no-print text-xs sm:text-sm text-muted mt-1">
-              Click any row to see how an achievement helps resolve a concern and support an aspiration.
+              Tap any row to see how an achievement bridges a concern to an aspiration.
             </p>
           </div>
 
-          <div class="reveal warm-card rounded-2xl overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-sm">
+          <div class="warm-card no-tilt rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto" role="region" aria-label="Aspirations, achievements, and concerns table" tabindex="0">
+              <table class="w-full text-left border-collapse text-sm min-w-[560px]">
                 <thead>
                   <tr class="bg-sand/70 border-b border-sandBorder text-xs uppercase tracking-wider text-charcoal">
-                    <th class="py-3.5 px-5 font-semibold">Aspirations</th>
-                    <th class="py-3.5 px-5 font-semibold border-x border-sandBorder">Achievements</th>
-                    <th class="py-3.5 px-5 font-semibold">Concerns</th>
-                    <th class="no-print py-3.5 px-4 font-semibold text-right">Connection</th>
+                    <th class="py-3.5 px-4 sm:px-5 font-semibold">Aspirations</th>
+                    <th class="py-3.5 px-4 sm:px-5 font-semibold border-x border-sandBorder">Achievements</th>
+                    <th class="py-3.5 px-4 sm:px-5 font-semibold">Concerns</th>
+                    <th class="no-print py-3.5 px-4 font-semibold text-right">Link</th>
                   </tr>
                 </thead>
                 <tbody id="summary-tbody" class="divide-y divide-sandBorder text-charcoal">
@@ -787,41 +1369,47 @@
             <!-- Row Connection Drawer -->
             <div id="row-insight-drawer" class="drawer border-t border-sandBorder bg-surfaceSoft">
               <div class="drawer-inner">
-                <div id="row-insight-content" class="p-5">
+                <div id="row-insight-content" class="p-4 sm:p-5">
                   <!-- Populated on row click -->
                 </div>
               </div>
             </div>
           </div>
 
-          <p class="reveal text-xs font-medium text-muted italic pl-1">
+          <p class="text-xs font-medium text-muted italic pl-1">
             To be written in your UHV-I Notebook.
           </p>
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- SECTION 4: HUMAN GOAL + SLIDE TRAJECTORY GRAPHS                     -->
+      <!-- SECTION 4: HUMAN GOAL + INTEGRATED TRAJECTORY GRAPHS                -->
       <!-- =================================================================== -->
-      <section id="section-goal" class="scroll-mt-24 space-y-8">
-        <div class="reveal border-b border-sandBorder pb-4">
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight">
+      <section id="section-goal" class="page-section space-y-6" data-section-idx="3" data-section-label="Human Goal &amp; Graphs">
+        <div class="border-b border-sandBorder pb-4">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Section 04</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight mt-0.5">
             Life with Clarity of Basic Aspiration (Goal)
           </h2>
-          <p class="text-sm text-muted mt-1.5">
-            Understanding our fixed destination, honest current state, definite direction of effort, and what happens without clarity.
+          <p class="text-sm text-muted mt-1">
+            Tap the three core statements or switch graph modes to explore your definite path — no duplicate stacked cards.
           </p>
         </div>
 
-        <!-- 3 Statements -->
-        <div id="goal-cards" class="space-y-4">
+        <!-- Compact 3-Statement Interactive Button Bar (Replaces 3 Tall Stacked Cards) -->
+        <div id="goal-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <!-- Populated via JS -->
+        </div>
+        <div id="goal-statement-drawer" class="drawer">
+          <div class="drawer-inner">
+            <div id="goal-statement-detail" class="warm-card rounded-2xl p-4 sm:p-5 text-sm text-charcoal leading-relaxed"></div>
+          </div>
         </div>
 
         <!-- MAIN INTERACTIVE SLIDE-STYLE TRAJECTORY GRAPH -->
-        <div class="reveal diagram-shell warm-card rounded-2xl overflow-hidden">
-          <!-- Slide-Inspired Deep Plum Header Bar (Harmonized With Warm Palette) -->
-          <div class="px-5 sm:px-7 py-3.5 bg-plum text-white flex flex-wrap items-center justify-between gap-2">
+        <div class="diagram-shell warm-card no-tilt rounded-2xl overflow-hidden">
+          <!-- Slide-Inspired Deep Plum Header Bar -->
+          <div class="px-4 sm:px-7 py-3.5 bg-plum text-white flex flex-wrap items-center justify-between gap-2">
             <h3 id="diagram-header-title" class="font-serif text-base sm:text-lg font-semibold tracking-tight">
               Life with Clarity of Basic Aspiration (Goal)
             </h3>
@@ -830,42 +1418,53 @@
             </span>
           </div>
 
-          <div class="p-5 sm:p-7 space-y-5">
-            <!-- Mode Switcher (All 3 Graph Views + Replay) -->
+          <div class="p-4 sm:p-7 space-y-5">
+            <!-- Mode Switcher (All 3 Graph Views + Compare Slide 1 & 2 Button + Replay) -->
             <div class="no-print flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-sandBorder">
               <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Trajectory graph mode">
                 <button
                   id="mode-clarity-btn"
                   type="button"
                   aria-pressed="true"
-                  class="clarity-mode-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full border border-sage bg-sage text-white shadow-sm"
+                  class="clarity-mode-btn touch-target px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full border border-sage bg-sage text-white shadow-sm"
                 >
-                  Clarity Path Graph
+                  Clarity Path
                 </button>
                 <button
                   id="mode-effort-btn"
                   type="button"
                   aria-pressed="false"
-                  class="clarity-mode-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full border border-terracotta/45 bg-terracotta/10 text-terracotta hover:bg-terracotta hover:text-white"
+                  class="clarity-mode-btn touch-target px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full border border-terracotta/45 bg-terracotta/10 text-terracotta hover:bg-terracotta hover:text-white"
                 >
-                  Effort &amp; Expectations Band
+                  Effort Band
                 </button>
                 <button
                   id="mode-unclarity-btn"
                   type="button"
                   aria-pressed="false"
-                  class="clarity-mode-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full border border-sandBorder bg-surfaceSoft text-charcoal hover:border-terracotta hover:text-terracotta"
+                  class="clarity-mode-btn touch-target px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full border border-sandBorder bg-surfaceSoft text-charcoal hover:border-terracotta hover:text-terracotta"
                 >
-                  Life Without Clarity
+                  Without Clarity
                 </button>
               </div>
-              <button
-                id="replay-journey-btn"
-                type="button"
-                class="px-3.5 py-1.5 text-xs font-semibold rounded-full border border-sage/40 bg-sage/10 text-sage hover:bg-sage hover:text-white transition-colors"
-              >
-                Replay Graph
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="compare-graphs-btn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="compare-graphs-drawer"
+                  class="touch-target px-3 py-1.5 text-xs font-semibold rounded-full border border-plum/30 bg-plum/10 text-plum hover:bg-plum hover:text-white transition-colors"
+                >
+                  Compare Slide 1 &amp; 2
+                </button>
+                <button
+                  id="replay-journey-btn"
+                  type="button"
+                  class="touch-target px-3.5 py-1.5 text-xs font-semibold rounded-full border border-sage/40 bg-sage/10 text-sage hover:bg-sage hover:text-white transition-colors"
+                >
+                  Replay
+                </button>
+              </div>
             </div>
 
             <!-- Dynamic Step Buttons -->
@@ -879,7 +1478,8 @@
             </div>
 
             <!-- Responsive Slide-Accurate Interactive SVG Graph -->
-            <div class="slide-graph-surface rounded-2xl border border-sandBorder p-2 sm:p-4 overflow-x-auto">
+            <div class="slide-graph-surface rounded-2xl border border-sandBorder p-2 sm:p-4 overflow-x-auto" role="region" aria-label="Interactive human goal trajectory graph" tabindex="0">
+              <p class="sm:hidden text-[11px] font-medium text-muted text-center pb-1">← Swipe graph sideways to inspect →</p>
               <svg
                 id="main-goal-svg"
                 viewBox="0 0 820 390"
@@ -954,7 +1554,7 @@
                   <!-- Angled 3-Bullet Effort & Expectations Banner (From 2nd Photo: IMG-20261224-WA0023) -->
                   <g
                     id="effort-banner-overlay"
-                    class="effort-banner-group hidden"
+                    class="effort-banner-group band-shimmer hidden"
                     transform="translate(412, 166) rotate(-23)"
                     role="button"
                     tabindex="0"
@@ -1112,7 +1712,8 @@
                   </g>
                 </g>
 
-                <!-- Animated Progress Dot -->
+                <!-- Animated Progress Dot with Ripple Ring -->
+                <circle id="journey-dot-ripple" class="node-ripple pointer-events-none" cx="118" cy="294" r="9" fill="none" stroke="#A66E4E" stroke-width="2" />
                 <circle id="journey-dot" class="pulse-dot" cx="118" cy="294" r="7.5" fill="#A66E4E" stroke="#FFFFFF" stroke-width="2.2" />
               </svg>
             </div>
@@ -1156,18 +1757,25 @@
           </div>
         </div>
 
-        <!-- ALWAYS-VISIBLE SIDE-BY-SIDE VISUAL SUMMARY GRAPHS (MATCHES BOTH SLIDE IMAGES + PDF READY) -->
-        <div class="space-y-4">
-          <div class="reveal">
-            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
-              Visual Graph Comparison
-            </h3>
-            <p class="text-sm text-muted mt-1">
-              Both classroom trajectory graphs shown clearly side by side—always visible on screen and in PDF export.
-            </p>
-          </div>
+        <!-- COLLAPSIBLE SIDE-BY-SIDE SLIDE COMPARISON (Integrated via "Compare Slide 1 & 2" Button; Always Open in PDF) -->
+        <div id="compare-graphs-drawer" class="drawer">
+          <div class="drawer-inner">
+            <div class="pt-2 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                    Visual Graph Comparison
+                  </h3>
+                  <p class="text-sm text-muted mt-0.5">
+                    Both classroom trajectory graphs shown side by side for quick comparison and PDF export.
+                  </p>
+                </div>
+                <button type="button" id="close-compare-graphs-btn" class="no-print touch-target px-3 py-1.5 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-muted hover:text-charcoal">
+                  Hide Comparison
+                </button>
+              </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <!-- Graph Card 1: Clarity of Basic Aspiration (IMG-20261224-WA0025) -->
             <article class="reveal warm-card rounded-2xl overflow-hidden flex flex-col">
               <div class="px-4 py-2.5 bg-plum text-white flex items-center justify-between">
@@ -1280,26 +1888,51 @@
                 <button type="button" data-open-mode="effort" class="no-print shrink-0 font-semibold text-terracotta hover:underline">Open Interactive</button>
               </div>
             </article>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- SECTION 5: FULFILLING LIFE                                          -->
+      <!-- SECTION 5: FULFILLING LIFE (BUTTON-SWITCHED SUB-PANELS)             -->
       <!-- =================================================================== -->
-      <section id="section-fulfilling" class="scroll-mt-24 space-y-12">
-        <div class="reveal border-b border-sandBorder pb-4">
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight">
-            Fulfilling Life
-          </h2>
-          <p class="text-sm text-muted mt-1.5">
-            Aligning daily effort, habits, and decisions with lasting happiness and harmony.
-          </p>
+      <section id="section-fulfilling" class="page-section space-y-6" data-section-idx="4" data-section-label="Fulfilling Life">
+        <div class="border-b border-sandBorder pb-4 space-y-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Section 05</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight mt-0.5">
+              Fulfilling Life
+            </h2>
+            <p class="text-sm text-muted mt-1">
+              Aligning daily effort, habits, and decisions with lasting happiness and harmony.
+            </p>
+          </div>
+
+          <!-- Single Sliding-Pill Tab Switcher -->
+          <div class="no-print subtab-track" id="fulfilling-tabs" role="tablist" aria-label="Fulfilling Life parts">
+            <span class="subtab-pill-indicator" id="fulfilling-pill-indicator" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" data-subtab="fulfill-resolution" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold text-charcoal">
+              Resolutions
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subtab="fulfill-board" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal">
+              Self · Family · Nation
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subtab="fulfill-choice" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal">
+              Happy vs Unhappy
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subtab="fulfill-habits" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal">
+              Mindful Shifts
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-subtab="fulfill-flow" class="subtab-btn px-3.5 py-2 text-xs sm:text-sm font-medium text-muted hover:text-charcoal">
+              4-Step Flow
+            </button>
+          </div>
         </div>
 
         <!-- 5.1 Resolving Concerns, Confusions & Open Questions -->
-        <div class="space-y-4">
-          <div class="reveal">
+        <div id="fulfill-resolution" class="subpanel is-active space-y-4">
+          <div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
               Resolution of Concerns, Confusions &amp; Open Questions
             </h3>
@@ -1313,8 +1946,8 @@
         </div>
 
         <!-- 5.2 Effort for a Fulfilling Life (3-Column Alignment Board) -->
-        <div class="space-y-4">
-          <div class="reveal">
+        <div id="fulfill-board" class="subpanel space-y-4">
+          <div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
               Effort for a Fulfilling Life — Self, Family &amp; Nation
             </h3>
@@ -1328,8 +1961,8 @@
         </div>
 
         <!-- 5.3 Basic Aspiration Clarity (Happy vs Unhappy Selector) -->
-        <div class="space-y-4">
-          <div class="reveal">
+        <div id="fulfill-choice" class="subpanel space-y-4">
+          <div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
               Clarity of Basic Aspiration
             </h3>
@@ -1337,7 +1970,7 @@
               Comparing natural acceptance of happiness against unhappiness or deprivation.
             </p>
           </div>
-          <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button id="choice-happy" type="button" class="choice-card text-left rounded-2xl p-5 border-2 border-sage bg-sage/10 transition-all focus:outline-none">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-serif text-xl font-semibold text-charcoal">Happy</span>
@@ -1359,14 +1992,14 @@
             </button>
           </div>
 
-          <div id="aspiration-choice-panel" class="reveal warm-card rounded-2xl p-5">
+          <div id="aspiration-choice-panel" class="warm-card rounded-2xl p-5">
             <!-- Populated via JS -->
           </div>
         </div>
 
         <!-- 5.4 Honest Review of Unintended Habits -->
-        <div class="space-y-4">
-          <div class="reveal">
+        <div id="fulfill-habits" class="subpanel space-y-4">
+          <div>
             <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
               Evaluating Unintended Habits &amp; Mindful Shifts
             </h3>
@@ -1380,43 +2013,54 @@
         </div>
 
         <!-- 5.5 Essential Alignment of Steps Toward Basic Aspiration -->
-        <div class="reveal warm-card rounded-2xl p-5 sm:p-6 space-y-5">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
-              Choosing Aligned Steps Toward Basic Aspiration
-            </h3>
-            <p class="text-sm text-muted mt-1">
-              To fulfill our basic aspiration, it is essential to choose daily steps that move directly toward it.
-            </p>
-          </div>
+        <div id="fulfill-flow" class="subpanel">
+          <div class="warm-card rounded-2xl p-5 sm:p-6 space-y-5">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                Choosing Aligned Steps Toward Basic Aspiration
+              </h3>
+              <p class="text-sm text-muted mt-1">
+                To fulfill our basic aspiration, it is essential to choose daily steps that move directly toward it.
+              </p>
+            </div>
 
-          <div id="alignment-steps" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <!-- Populated via JS -->
-          </div>
+            <div id="alignment-steps" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <!-- Populated via JS -->
+            </div>
 
-          <div id="alignment-step-detail" class="rounded-xl bg-surfaceSoft border border-sandBorder p-4">
-            <!-- Populated via JS -->
+            <div id="alignment-step-detail" class="rounded-xl bg-surfaceSoft border border-sandBorder p-4">
+              <!-- Populated via JS -->
+            </div>
           </div>
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- SECTION 6: STRIDER — PROJECT OVERVIEW & INTERACTIVE 3D BUGGY        -->
+      <!-- SECTION 6: STRIDER — COMPACT PILL OVERVIEW + INTERACTIVE 3D BUGGY   -->
       <!-- =================================================================== -->
-      <section id="section-strider" class="scroll-mt-24 space-y-6">
-        <div class="reveal border-b border-sandBorder pb-4">
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight">
-            STRIDER — Autonomous Buggy
-          </h2>
+      <section id="section-strider" class="page-section space-y-5" data-section-idx="5" data-section-label="STRIDER 3D Buggy">
+        <div class="border-b border-sandBorder pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Section 06</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal tracking-tight mt-0.5">
+              STRIDER — Autonomous Buggy
+            </h2>
+          </div>
+          <!-- Compact Pillar Buttons Replacing 4 Tall Overview Cards -->
+          <div id="strider-overview" class="no-print flex flex-wrap gap-1.5" role="group" aria-label="STRIDER project pillars">
+            <!-- Populated via JS -->
+          </div>
         </div>
 
-        <!-- Project Pillars: Only Aspiration, Achievement, Concern & Physical Facility -->
-        <div id="strider-overview" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Populated via JS -->
+        <!-- Expandable Pillar Detail Panel -->
+        <div id="strider-pillar-drawer" class="drawer">
+          <div class="drawer-inner">
+            <div id="strider-pillar-detail" class="warm-card rounded-2xl p-4 sm:p-5"></div>
+          </div>
         </div>
 
         <!-- Interactive 3D Buggy Explorer -->
-        <div class="reveal warm-card rounded-2xl overflow-hidden shadow-sm">
+        <div class="warm-card no-tilt rounded-2xl overflow-hidden shadow-sm">
           <!-- Clean Controls Bar -->
           <div class="no-print px-4 sm:px-6 py-3.5 border-b border-sandBorder bg-surfaceSoft/90 flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex items-center gap-2">
@@ -1540,11 +2184,38 @@
           </div>
         </div>
       </section>
+      <!-- Desktop Prev / Next Section Stepper Bar -->
+      <div class="no-print hidden md:flex items-center justify-between gap-4 pt-8 mt-10 border-t border-sandBorder">
+        <button
+          id="prev-section-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-full border border-sandBorder bg-surface text-charcoal hover:border-terracotta hover:text-terracotta transition-colors disabled:opacity-40 disabled:pointer-events-none"
+        >
+          <span aria-hidden="true">←</span>
+          <span id="prev-section-label">Previous</span>
+        </button>
+        <button
+          id="stepper-menu-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full border border-sandBorder bg-surfaceSoft text-muted hover:border-terracotta hover:text-terracotta transition-colors"
+        >
+          <span id="stepper-progress-text">Section 1 of 6</span>
+          <span>· Menu</span>
+        </button>
+        <button
+          id="next-section-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-full bg-terracotta text-white hover:bg-terracotta/90 transition-colors disabled:opacity-40 disabled:pointer-events-none"
+        >
+          <span id="next-section-label">Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </main>
 
     <!-- Minimalist Centered Footer -->
-    <footer class="border-t border-sandBorder bg-canvas/80 backdrop-blur-sm mt-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <footer class="border-t border-sandBorder bg-canvas/80 backdrop-blur-sm mt-8">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <p class="text-sm font-medium text-muted">
           UHV-I Notebook — Nulu Likith Surya Karthik
         </p>
@@ -1553,21 +2224,53 @@
           class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-charcoal hover:border-terracotta hover:text-terracotta transition-colors"
         >
           <span>Back to Top</span>
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
           </svg>
         </a>
       </div>
     </footer>
+
+    <!-- Mobile Sticky Bottom Navigation Bar (Thumb-Friendly Section Stepper) -->
+    <nav id="mobile-bottom-nav" class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-canvas/95 backdrop-blur-md border-t border-sandBorder pt-2 flex items-center justify-between gap-2" aria-label="Section navigation">
+      <button
+        id="mobile-prev-btn"
+        type="button"
+        class="mobile-step-btn flex-1 px-3 py-2 text-xs font-semibold rounded-full border border-sandBorder bg-surface text-charcoal flex items-center justify-center gap-1 disabled:opacity-40"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Prev</span>
+      </button>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="mobile-step-btn px-4 py-2 text-xs font-semibold rounded-full border border-terracotta/35 bg-terracotta/10 text-terracotta flex items-center justify-center gap-1.5"
+      >
+        <span id="mobile-progress-label">1 / 6</span>
+        <span>Menu</span>
+      </button>
+      <button
+        id="mobile-next-btn"
+        type="button"
+        class="mobile-step-btn flex-1 px-3 py-2 text-xs font-semibold rounded-full bg-terracotta text-white flex items-center justify-center gap-1 disabled:opacity-40"
+      >
+        <span>Next</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </nav>
   </div>
 
   <script>
     // =========================================================================
-    // 1. CALM SILK-WAVE MOTION BACKGROUND CANVAS
+    // 1. ENHANCED SILK-WAVE & WARM FLOATING PARTICLES MOTION CANVAS
     // =========================================================================
+    window.__uhvMotionPaused = false;
     (function initSilkBackground() {
       try {
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.__uhvMotionPaused = true;
+          return;
+        }
         const canvas = document.getElementById('silk-canvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
@@ -1575,6 +2278,10 @@
 
         let width = 0;
         let height = 0;
+        let pointerX = 0.5;
+        let pointerY = 0.5;
+        let smoothX = 0.5;
+        let smoothY = 0.5;
 
         function resizeCanvas() {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1587,27 +2294,72 @@
 
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('pointermove', (e) => {
+          pointerX = e.clientX / Math.max(width, 1);
+          pointerY = e.clientY / Math.max(height, 1);
+        }, { passive: true });
 
         const ribbons = [
-          { yRatio: 0.24, amp: 24, freq: 0.0022, speed: 0.00035, color: 'rgba(166, 110, 78, 0.07)' },
-          { yRatio: 0.52, amp: 30, freq: 0.0018, speed: -0.00028, color: 'rgba(94, 116, 97, 0.07)' },
-          { yRatio: 0.78, amp: 22, freq: 0.0025, speed: 0.00022, color: 'rgba(198, 179, 155, 0.11)' }
+          { yRatio: 0.22, amp: 28, freq: 0.0022, speed: 0.00055, color: 'rgba(166, 110, 78, 0.10)', width: 1.6 },
+          { yRatio: 0.44, amp: 34, freq: 0.0017, speed: -0.00042, color: 'rgba(94, 116, 97, 0.09)', width: 1.5 },
+          { yRatio: 0.66, amp: 26, freq: 0.0024, speed: 0.00038, color: 'rgba(110, 62, 75, 0.07)', width: 1.4 },
+          { yRatio: 0.84, amp: 24, freq: 0.0020, speed: -0.00032, color: 'rgba(198, 179, 155, 0.14)', width: 1.6 }
         ];
 
+        const motes = Array.from({ length: 24 }, (_, idx) => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 2.2 + Math.random() * 4.2,
+          vx: (Math.random() - 0.5) * 0.00009,
+          vy: -0.00004 - Math.random() * 0.00008,
+          alpha: 0.10 + Math.random() * 0.16,
+          tint: idx % 3 === 0 ? '166, 110, 78' : idx % 3 === 1 ? '94, 116, 97' : '200, 147, 40'
+        }));
+
         function draw(time) {
-          ctx.clearRect(0, 0, width, height);
-          ribbons.forEach((r, idx) => {
-            ctx.beginPath();
-            const baseY = height * r.yRatio;
-            for (let x = 0; x <= width; x += 24) {
-              const y = baseY + Math.sin(x * r.freq + time * r.speed + idx * 1.6) * r.amp;
-              if (x === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            }
-            ctx.strokeStyle = r.color;
-            ctx.lineWidth = 1.4;
-            ctx.stroke();
-          });
+          if (!window.__uhvMotionPaused) {
+            smoothX += (pointerX - smoothX) * 0.04;
+            smoothY += (pointerY - smoothY) * 0.04;
+            const pxOffset = (smoothX - 0.5) * 34;
+            const pyOffset = (smoothY - 0.5) * 26;
+
+            ctx.clearRect(0, 0, width, height);
+
+            // Flowing organic silk waves
+            ribbons.forEach((r, idx) => {
+              ctx.beginPath();
+              const baseY = height * r.yRatio + pyOffset * (idx % 2 === 0 ? 0.55 : -0.45);
+              for (let x = 0; x <= width + 24; x += 22) {
+                const wave1 = Math.sin(x * r.freq + time * r.speed + idx * 1.5) * r.amp;
+                const wave2 = Math.cos(x * r.freq * 0.55 - time * r.speed * 0.8 + idx) * (r.amp * 0.35);
+                const y = baseY + wave1 + wave2;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.strokeStyle = r.color;
+              ctx.lineWidth = r.width;
+              ctx.stroke();
+            });
+
+            // Soft floating warm bokeh motes
+            motes.forEach((m, idx) => {
+              m.x += m.vx;
+              m.y += m.vy;
+              if (m.y < -0.05) { m.y = 1.05; m.x = Math.random(); }
+              if (m.x < -0.05) m.x = 1.05;
+              if (m.x > 1.05) m.x = -0.05;
+              const mx = m.x * width + pxOffset * (0.3 + (idx % 4) * 0.12);
+              const my = m.y * height + pyOffset * (0.3 + (idx % 3) * 0.12);
+              const pulse = 0.85 + Math.sin(time * 0.0018 + idx) * 0.22;
+              const grad = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 2.2 * pulse);
+              grad.addColorStop(0, `rgba(${m.tint}, ${m.alpha})`);
+              grad.addColorStop(1, `rgba(${m.tint}, 0)`);
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(mx, my, m.r * 2.2 * pulse, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
           requestAnimationFrame(draw);
         }
 
@@ -2362,59 +3114,56 @@
       if (inScholar) inScholar.value = data.links.scholar;
       if (inScopus) inScopus.value = data.links.scopus;
 
-      // Interactive UHV-I Drawers
+      // Integrated Action Buttons inside Profile Header Card
+      const inlineActions = document.getElementById('faculty-inline-actions');
+      if (inlineActions) {
+        inlineActions.innerHTML = `
+          <button
+            type="button"
+            aria-expanded="false"
+            data-drawer-target="faculty-role-drawer"
+            class="no-print pill-btn touch-target inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-full border border-sage/35 bg-sage/10 text-sage hover:bg-sage hover:text-white transition-colors"
+          >
+            <span>Role in UHV-I</span>
+            ${chevronSVG}
+          </button>
+          <button
+            type="button"
+            aria-expanded="false"
+            data-drawer-target="faculty-takeaways-drawer"
+            class="no-print pill-btn touch-target inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-full border border-terracotta/35 bg-terracotta/10 text-terracotta hover:bg-terracotta hover:text-white transition-colors"
+          >
+            <span>Key Takeaways from Sessions</span>
+            ${chevronSVG}
+          </button>
+        `;
+      }
+
+      // Interactive UHV-I Inline Drawers (No Duplicate Cards)
       const drawersEl = document.getElementById('faculty-drawers');
       if (!drawersEl) return;
       drawersEl.innerHTML = `
-        <article class="reveal warm-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-sage">Mentorship</p>
-            <h4 class="text-base font-semibold text-charcoal mt-1">Role in UHV-I</h4>
-          </div>
-          <div class="mt-4">
-            <button
-              type="button"
-              aria-expanded="false"
-              data-drawer-target="faculty-role-drawer"
-              class="no-print pill-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full border border-sage/35 bg-sage/10 text-sage hover:bg-sage hover:text-white transition-colors"
-            >
-              <span>Role in UHV-I</span>
-              ${chevronSVG}
-            </button>
-            <div id="faculty-role-drawer" class="drawer">
-              <div class="drawer-inner">
-                <p data-editable="roleNote" class="mt-3 pt-3 border-t border-sandBorder text-sm text-muted leading-relaxed">
-                  ${data.roleNote}
-                </p>
-              </div>
+        <div id="faculty-role-drawer" class="drawer">
+          <div class="drawer-inner">
+            <div class="rounded-xl bg-sage/8 border border-sage/25 p-4 space-y-1">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-sage">Mentorship · Role in UHV-I</p>
+              <p data-editable="roleNote" class="text-sm text-charcoal leading-relaxed">
+                ${data.roleNote}
+              </p>
             </div>
           </div>
-        </article>
+        </div>
 
-        <article class="reveal warm-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-terracotta">Classroom Reflection</p>
-            <h4 class="text-base font-semibold text-charcoal mt-1">Key Takeaways from Sessions</h4>
-          </div>
-          <div class="mt-4">
-            <button
-              type="button"
-              aria-expanded="false"
-              data-drawer-target="faculty-takeaways-drawer"
-              class="no-print pill-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full border border-terracotta/35 bg-terracotta/10 text-terracotta hover:bg-terracotta hover:text-white transition-colors"
-            >
-              <span>Key Takeaways from Sessions</span>
-              ${chevronSVG}
-            </button>
-            <div id="faculty-takeaways-drawer" class="drawer">
-              <div class="drawer-inner">
-                <p data-editable="takeawaysNote" class="mt-3 pt-3 border-t border-sandBorder text-sm text-muted leading-relaxed">
-                  ${data.takeawaysNote}
-                </p>
-              </div>
+        <div id="faculty-takeaways-drawer" class="drawer">
+          <div class="drawer-inner">
+            <div class="rounded-xl bg-terracotta/8 border border-terracotta/25 p-4 space-y-1">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Classroom Reflection · Key Takeaways</p>
+              <p data-editable="takeawaysNote" class="text-sm text-charcoal leading-relaxed">
+                ${data.takeawaysNote}
+              </p>
             </div>
           </div>
-        </article>
+        </div>
       `;
     }
 
@@ -2598,31 +3347,21 @@
     function renderGoalCards() {
       const el = document.getElementById('goal-cards');
       if (!el) return;
+      const stepMap = [2, 0, 1]; // Statement 1 -> Basic Aspiration (step 2), 2 -> Current State (0), 3 -> Direction (1)
       el.innerHTML = goalStatements.map((item, i) => `
-        <article class="reveal warm-card rounded-2xl p-5 sm:p-6" style="transition-delay: ${i * 40}ms;">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-            <div class="space-y-1.5">
-              <h3 class="text-base sm:text-lg font-semibold text-charcoal">${item.title}</h3>
-              <p class="text-sm sm:text-base text-muted leading-relaxed">${item.summary}</p>
-            </div>
-            <button
-              type="button"
-              aria-expanded="false"
-              data-drawer-target="goal-drawer-${i}"
-              class="no-print pill-btn shrink-0 self-start inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-full border border-sage/35 bg-sage/10 text-sage hover:bg-sage hover:text-white transition-colors"
-            >
-              <span>Personal Reflection</span>
-              ${chevronSVG}
-            </button>
-          </div>
-          <div id="goal-drawer-${i}" class="drawer">
-            <div class="drawer-inner">
-              <p class="mt-4 pt-4 border-t border-sandBorder text-sm text-muted leading-relaxed">
-                ${item.reflection}
-              </p>
-            </div>
-          </div>
-        </article>
+        <button
+          type="button"
+          data-goal-stmt="${i}"
+          data-sync-step="${stepMap[i]}"
+          aria-expanded="false"
+          class="goal-stmt-btn touch-target text-left warm-card rounded-2xl px-4 py-3.5 flex items-center justify-between gap-2.5 border border-sandBorder hover:border-terracotta transition-all"
+        >
+          <span class="min-w-0">
+            <span class="block text-[11px] font-bold uppercase tracking-wider ${i === 0 ? 'text-plum' : i === 1 ? 'text-amberDeep' : 'text-sage'}">Statement 0${i + 1}</span>
+            <span class="block text-sm font-semibold text-charcoal leading-snug mt-0.5">${item.title.replace(/^\d+\.\s*/, '')}</span>
+          </span>
+          ${chevronSVG}
+        </button>
       `).join('');
     }
 
@@ -2747,41 +3486,18 @@
     }
 
     function renderStriderDetails() {
-      // Only Aspiration, Achievement, Concern & Physical Facility
+      // Compact Pillar Toggle Buttons (Replaces 4 Tall Overview Cards Above 3D Viewport)
       const overviewEl = document.getElementById('strider-overview');
       if (overviewEl) {
         overviewEl.innerHTML = striderOverview.map((item, i) => `
-          <article class="reveal warm-card rounded-2xl p-5 flex flex-col justify-between border-l-4 ${item.accent === 'sage' ? 'border-l-sage' : 'border-l-terracotta'}" style="transition-delay: ${i * 35}ms;">
-            <div class="space-y-1.5">
-              <span class="inline-block px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full ${item.accent === 'sage' ? 'bg-sage/12 text-sage' : 'bg-terracotta/12 text-terracotta'}">
-                ${item.tag}
-              </span>
-              <h3 class="font-serif text-lg font-semibold text-charcoal leading-snug">
-                ${item.title}
-              </h3>
-              <p class="text-sm text-muted leading-relaxed">
-                ${item.summary}
-              </p>
-            </div>
-            <div class="mt-4">
-              <button
-                type="button"
-                aria-expanded="false"
-                data-drawer-target="strider-ov-drawer-${i}"
-                class="no-print pill-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-full border ${item.accent === 'sage' ? 'border-sage/35 bg-sage/10 text-sage hover:bg-sage' : 'border-terracotta/35 bg-terracotta/10 text-terracotta hover:bg-terracotta'} hover:text-white transition-colors"
-              >
-                <span>Details</span>
-                ${chevronSVG}
-              </button>
-              <div id="strider-ov-drawer-${i}" class="drawer">
-                <div class="drawer-inner">
-                  <p class="mt-3 pt-3 border-t border-sandBorder text-sm text-muted leading-relaxed">
-                    ${item.detail}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </article>
+          <button
+            type="button"
+            data-pillar-idx="${i}"
+            aria-expanded="false"
+            class="strider-pillar-btn touch-target px-3 py-1.5 text-xs font-semibold rounded-full border ${item.accent === 'sage' ? 'border-sage/35 bg-sage/10 text-sage hover:bg-sage' : 'border-terracotta/35 bg-terracotta/10 text-terracotta hover:bg-terracotta'} hover:text-white transition-colors"
+          >
+            ${item.tag}
+          </button>
         `).join('');
       }
 
@@ -3563,133 +4279,515 @@
         updateStriderInspector('lidar', striderTerrains[0]);
       } catch (err) {}
 
-      // Safe Scroll-Reveal Observer (Below-the-fold items animate in; visible items never stay hidden)
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const viewH = window.innerHeight || document.documentElement.clientHeight || 900;
-        revealEls.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top > viewH + 40) {
-            el.classList.add('reveal-pending');
-          } else {
-            el.classList.add('is-visible');
-          }
-        });
-
-        const revealObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.remove('reveal-pending');
-                entry.target.classList.add('is-visible');
-                revealObserver.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.01, rootMargin: '0px 0px 60px 0px' }
-        );
-        revealEls.forEach((el) => {
-          if (el.classList.contains('reveal-pending')) revealObserver.observe(el);
-        });
-
-        // Safety fallback so content is never permanently hidden in embedded iframes
-        setTimeout(() => {
-          revealEls.forEach((el) => {
-            el.classList.remove('reveal-pending');
-            el.classList.add('is-visible');
-          });
-        }, 1200);
-      } else {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
+      // =====================================================================
+      // A. SCROLL PROGRESS BAR FALLBACK (WHEN animation-timeline UNSUPPORTED)
+      // =====================================================================
+      const scrollProgressEl = document.getElementById('scroll-progress');
+      if (scrollProgressEl && !(window.CSS && CSS.supports('animation-timeline', 'scroll()'))) {
+        const updateScrollBar = () => {
+          const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+          const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          scrollProgressEl.style.transform = `scaleX(${pct})`;
+        };
+        window.addEventListener('scroll', updateScrollBar, { passive: true });
+        window.addEventListener('resize', updateScrollBar);
+        updateScrollBar();
       }
 
-      // Sticky Navbar Sliding Indicator (All 6 Sections)
-      const navButtons = document.querySelectorAll('.nav-btn');
-      const indicator = document.getElementById('nav-indicator');
-      const sections = [
-        document.getElementById('section-intro'),
-        document.getElementById('section-faculty'),
-        document.getElementById('section-assignments'),
-        document.getElementById('section-goal'),
-        document.getElementById('section-fulfilling'),
-        document.getElementById('section-strider')
+      // =====================================================================
+      // B. MOTION PAUSE / PLAY TOGGLE (HEADER + DRAWER, RESPECTS REDUCED MOTION)
+      // =====================================================================
+      const motionToggleBtn = document.getElementById('motion-toggle-btn');
+      const drawerMotionBtn = document.getElementById('drawer-motion-btn');
+      const motionLabel = document.getElementById('motion-label');
+      const motionDot = document.getElementById('motion-dot');
+
+      function syncMotionUI() {
+        const paused = Boolean(window.__uhvMotionPaused);
+        document.body.classList.toggle('motion-paused', paused);
+        if (motionLabel) motionLabel.textContent = paused ? 'Resume Motion' : 'Pause Motion';
+        if (motionToggleBtn) motionToggleBtn.setAttribute('aria-label', paused ? 'Resume background motion' : 'Pause background motion');
+        if (motionDot) {
+          motionDot.classList.toggle('bg-sage', !paused);
+          motionDot.classList.toggle('bg-muted', paused);
+        }
+        if (drawerMotionBtn) drawerMotionBtn.textContent = paused ? 'Resume Motion' : 'Pause Motion';
+      }
+
+      function toggleMotion() {
+        window.__uhvMotionPaused = !window.__uhvMotionPaused;
+        syncMotionUI();
+      }
+
+      if (motionToggleBtn) motionToggleBtn.addEventListener('click', toggleMotion);
+      if (drawerMotionBtn) drawerMotionBtn.addEventListener('click', toggleMotion);
+      syncMotionUI();
+
+      // =====================================================================
+      // C. INTERACTIVE 3D CARD TILT & WARM SHEEN (FINE POINTER DESKTOPS ONLY)
+      // =====================================================================
+      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.addEventListener('pointermove', (e) => {
+          if (window.__uhvMotionPaused) return;
+          const card = e.target.closest('.warm-card:not(.no-tilt)');
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+          card.style.setProperty('--rx', `${((0.5 - py) * 3.6).toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${((px - 0.5) * 3.6).toFixed(2)}deg`);
+        }, { passive: true });
+
+        document.addEventListener('pointerout', (e) => {
+          const card = e.target.closest('.warm-card:not(.no-tilt)');
+          if (!card || card.contains(e.relatedTarget)) return;
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        }, { passive: true });
+      }
+
+      // =====================================================================
+      // D. NATIVE SWIPEABLE HAMBURGER NAVIGATION DRAWER (<dialog>)
+      // =====================================================================
+      const drawer = document.getElementById('nav-drawer');
+      const drawerOpenBtn = document.getElementById('drawer-open');
+      const drawerCloseBtn = document.getElementById('drawer-close');
+      const drawerScroller = drawer ? drawer.querySelector('.Drawer-scroller') : null;
+      const drawerSheet = drawer ? drawer.querySelector('.Drawer-sheet') : null;
+      let isDrawerOpen = false;
+
+      if (drawer && drawerScroller && drawerSheet && !(window.CSS && CSS.supports('animation-timeline', 'scroll()'))) {
+        drawerScroller.addEventListener('scroll', () => {
+          const ratio = Math.max(0, Math.min(1, 1 - drawerScroller.scrollLeft / Math.max(drawerSheet.offsetWidth, 1)));
+          drawer.style.setProperty('--drawer-backdrop', String(ratio));
+        }, { passive: true });
+      }
+
+      async function openDrawer() {
+        if (!drawer || !drawerScroller || drawer.open) return;
+        drawer.showModal();
+        if (!(window.CSS && CSS.supports('scroll-initial-target', 'nearest'))) {
+          drawerScroller.scrollTo({ left: drawerScroller.offsetWidth, behavior: 'instant' });
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+        drawerScroller.scrollTo({ left: 0, behavior: 'auto' });
+      }
+
+      function closeDrawer() {
+        if (!drawer || !drawerScroller || !drawer.open) return;
+        drawerScroller.scrollTo({ left: drawerScroller.offsetWidth, behavior: 'auto' });
+      }
+
+      if (drawer && drawerScroller && drawerSheet && 'IntersectionObserver' in window) {
+        const visibleThreshold = 1 / Math.max(window.innerWidth, 320);
+        const drawerObserver = new IntersectionObserver(
+          (entries) => {
+            const entry = entries.at(-1);
+            if (!entry) return;
+            if (entry.intersectionRatio < visibleThreshold && drawer.open) {
+              drawer.close();
+              isDrawerOpen = false;
+              if (drawerOpenBtn) drawerOpenBtn.setAttribute('aria-expanded', 'false');
+            }
+            if (entry.intersectionRatio >= 0.99) {
+              isDrawerOpen = true;
+              if (drawerOpenBtn) drawerOpenBtn.setAttribute('aria-expanded', 'true');
+            }
+          },
+          { root: drawer, threshold: [visibleThreshold, 0.99] }
+        );
+        drawerObserver.observe(drawerSheet);
+      }
+
+      if (drawerOpenBtn) drawerOpenBtn.addEventListener('click', openDrawer);
+      if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
+      if (drawer) {
+        drawer.addEventListener('click', (event) => {
+          if (drawerSheet && !drawerSheet.contains(event.target)) closeDrawer();
+        });
+        drawer.addEventListener('cancel', (event) => {
+          if (event.cancelable) {
+            event.preventDefault();
+            closeDrawer();
+          }
+        });
+      }
+
+      // =====================================================================
+      // E. MULTI-SECTION SPA ROUTER WITH DIRECTIONAL VIEW TRANSITIONS
+      // =====================================================================
+      const sectionMeta = [
+        { id: 'section-intro', slug: 'intro', title: 'Introduction to Student', short: 'Intro' },
+        { id: 'section-faculty', slug: 'faculty', title: 'Faculty Introduction', short: 'Faculty' },
+        { id: 'section-assignments', slug: 'assignments', title: 'Home Assignments', short: 'Assignments' },
+        { id: 'section-goal', slug: 'goal', title: 'Human Goal & Graphs', short: 'Goal & Graphs' },
+        { id: 'section-fulfilling', slug: 'fulfilling', title: 'Fulfilling Life', short: 'Fulfilling Life' },
+        { id: 'section-strider', slug: 'strider', title: 'STRIDER 3D Buggy', short: 'STRIDER 3D' }
       ];
 
-      function updateIndicator(activeBtn) {
-        if (!activeBtn || !indicator) return;
-        indicator.style.width = `${activeBtn.offsetWidth}px`;
-        indicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
-        navButtons.forEach((btn) => {
-          const active = btn === activeBtn;
-          btn.setAttribute('aria-selected', String(active));
-          btn.classList.toggle('text-terracotta', active);
-          btn.classList.toggle('font-semibold', active);
-          btn.classList.toggle('text-muted', !active);
-          btn.classList.toggle('font-medium', !active);
+      const sectionEls = sectionMeta.map((m) => document.getElementById(m.id));
+      const drawerNavBtns = document.querySelectorAll('.drawer-nav-btn');
+      const headerBadge = document.getElementById('header-section-badge');
+      const headerTitle = document.getElementById('header-section-title');
+      const prevBtn = document.getElementById('prev-section-btn');
+      const nextBtn = document.getElementById('next-section-btn');
+      const prevLabel = document.getElementById('prev-section-label');
+      const nextLabel = document.getElementById('next-section-label');
+      const stepperText = document.getElementById('stepper-progress-text');
+      const stepperMenuBtn = document.getElementById('stepper-menu-btn');
+      const mobilePrevBtn = document.getElementById('mobile-prev-btn');
+      const mobileNextBtn = document.getElementById('mobile-next-btn');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileProgressLabel = document.getElementById('mobile-progress-label');
+
+      let activeSectionIdx = 0;
+
+      function triggerStagger(sectionEl) {
+        if (!sectionEl || window.__uhvMotionPaused) return;
+        const cards = sectionEl.querySelectorAll('.warm-card, .goal-stmt-btn, .choice-card');
+        cards.forEach((card, i) => {
+          card.classList.remove('stagger-in');
+          card.style.animationDelay = `${Math.min(i * 42, 340)}ms`;
+          void card.offsetWidth;
+          card.classList.add('stagger-in');
         });
       }
 
-      updateIndicator(navButtons[0]);
-      window.addEventListener('resize', () => {
-        const current = document.querySelector('.nav-btn[aria-selected="true"]') || navButtons[0];
-        updateIndicator(current);
-      });
+      function applySectionUI(idx, direction) {
+        activeSectionIdx = idx;
+        const meta = sectionMeta[idx];
 
-      navButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.target);
-          if (target) {
-            updateIndicator(btn);
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        sectionEls.forEach((el, i) => {
+          if (!el) return;
+          const active = i === idx;
+          el.classList.toggle('is-active', active);
+          el.classList.remove('enter-forward', 'enter-backward');
+          if (active && direction) {
+            el.classList.add(direction === 'backward' ? 'enter-backward' : 'enter-forward');
           }
+          el.querySelectorAll('.reveal').forEach((r) => {
+            r.classList.remove('reveal-pending');
+            r.classList.add('is-visible');
+          });
         });
+
+        drawerNavBtns.forEach((btn) => {
+          const isMatch = btn.dataset.sectionTarget === meta.id;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-current', isMatch ? 'page' : 'false');
+        });
+
+        if (headerBadge) headerBadge.textContent = `0${idx + 1}/0${sectionMeta.length}`;
+        if (headerTitle) headerTitle.textContent = meta.title;
+        if (stepperText) stepperText.textContent = `Section ${idx + 1} of ${sectionMeta.length}`;
+        if (mobileProgressLabel) mobileProgressLabel.textContent = `${idx + 1} / ${sectionMeta.length}`;
+
+        const hasPrev = idx > 0;
+        const hasNext = idx < sectionMeta.length - 1;
+        if (prevBtn) prevBtn.disabled = !hasPrev;
+        if (nextBtn) nextBtn.disabled = !hasNext;
+        if (mobilePrevBtn) mobilePrevBtn.disabled = !hasPrev;
+        if (mobileNextBtn) mobileNextBtn.disabled = !hasNext;
+        if (prevLabel) prevLabel.textContent = hasPrev ? sectionMeta[idx - 1].short : 'Start';
+        if (nextLabel) nextLabel.textContent = hasNext ? sectionMeta[idx + 1].short : 'End';
+
+        // Refresh sliding sub-tab indicators whenever their section becomes visible
+        refreshAllSubtabIndicators();
+
+        // Refresh Three.js STRIDER canvas dimensions when its section opens
+        if (meta.id === 'section-strider') {
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+          setTimeout(() => window.dispatchEvent(new Event('resize')), 180);
+        }
+
+        triggerStagger(sectionEls[idx]);
+      }
+
+      function navigateToSection(targetIdOrSlug, updateHash = true) {
+        const idx = sectionMeta.findIndex((m) => m.id === targetIdOrSlug || m.slug === targetIdOrSlug);
+        if (idx < 0) return;
+        if (idx === activeSectionIdx && sectionEls[idx] && sectionEls[idx].classList.contains('is-active')) {
+          closeDrawer();
+          return;
+        }
+
+        const direction = idx >= activeSectionIdx ? 'forward' : 'backward';
+        const doUpdate = () => {
+          applySectionUI(idx, direction);
+          window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+        };
+
+        closeDrawer();
+
+        if (updateHash && window.location.hash !== `#${sectionMeta[idx].slug}`) {
+          try {
+            history.pushState(null, '', `#${sectionMeta[idx].slug}`);
+          } catch (err) {
+            window.location.hash = sectionMeta[idx].slug;
+          }
+        }
+
+        const canVT = typeof document.startViewTransition === 'function'
+          && !window.__uhvMotionPaused
+          && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        if (canVT) {
+          try {
+            document.startViewTransition({ update: doUpdate, types: [direction] });
+          } catch (err) {
+            doUpdate();
+          }
+        } else {
+          doUpdate();
+        }
+      }
+
+      drawerNavBtns.forEach((btn) => {
+        btn.addEventListener('click', () => navigateToSection(btn.dataset.sectionTarget));
       });
 
-      if ('IntersectionObserver' in window) {
-        const sectionObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const matchingBtn = document.querySelector(`.nav-btn[data-target="${entry.target.id}"]`);
-                if (matchingBtn) updateIndicator(matchingBtn);
-              }
-            });
-          },
-          { rootMargin: '-22% 0px -66% 0px', threshold: 0 }
-        );
-        sections.forEach((s) => s && sectionObserver.observe(s));
+      document.addEventListener('click', (e) => {
+        const jump = e.target.closest('[data-jump-section]');
+        if (jump) navigateToSection(jump.dataset.jumpSection);
+      });
+
+      if (prevBtn) prevBtn.addEventListener('click', () => navigateToSection(sectionMeta[Math.max(0, activeSectionIdx - 1)].id));
+      if (nextBtn) nextBtn.addEventListener('click', () => navigateToSection(sectionMeta[Math.min(sectionMeta.length - 1, activeSectionIdx + 1)].id));
+      if (mobilePrevBtn) mobilePrevBtn.addEventListener('click', () => navigateToSection(sectionMeta[Math.max(0, activeSectionIdx - 1)].id));
+      if (mobileNextBtn) mobileNextBtn.addEventListener('click', () => navigateToSection(sectionMeta[Math.min(sectionMeta.length - 1, activeSectionIdx + 1)].id));
+      if (stepperMenuBtn) stepperMenuBtn.addEventListener('click', openDrawer);
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openDrawer);
+
+      window.addEventListener('hashchange', () => {
+        const slug = window.location.hash.replace('#', '');
+        if (slug && sectionMeta.some((m) => m.slug === slug)) {
+          navigateToSection(slug, false);
+        }
+      });
+
+      // =====================================================================
+      // F. SLIDING-PILL SUB-TAB CONTROLLERS (ASSIGNMENTS & FULFILLING LIFE)
+      // =====================================================================
+      const subtabControllers = [];
+
+      function setupSubTabs(trackId, indicatorId) {
+        const track = document.getElementById(trackId);
+        const pill = document.getElementById(indicatorId);
+        if (!track || !pill) return;
+        const buttons = Array.from(track.querySelectorAll('.subtab-btn'));
+        const panelIds = buttons.map((b) => b.dataset.subtab);
+
+        function moveIndicator(activeBtn) {
+          if (!activeBtn || !activeBtn.offsetWidth) return;
+          pill.style.width = `${activeBtn.offsetWidth}px`;
+          pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+        }
+
+        function activate(btn) {
+          const targetId = btn.dataset.subtab;
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('text-charcoal', active);
+            b.classList.toggle('font-semibold', active);
+            b.classList.toggle('text-muted', !active);
+            b.classList.toggle('font-medium', !active);
+          });
+          panelIds.forEach((pid) => {
+            const panel = document.getElementById(pid);
+            if (!panel) return;
+            const active = pid === targetId;
+            panel.classList.toggle('is-active', active);
+          });
+          moveIndicator(btn);
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        buttons.forEach((btn) => btn.addEventListener('click', () => activate(btn)));
+        subtabControllers.push(() => {
+          const current = track.querySelector('.subtab-btn[aria-selected="true"]') || buttons[0];
+          moveIndicator(current);
+        });
+        moveIndicator(buttons[0]);
       }
+
+      function refreshAllSubtabIndicators() {
+        requestAnimationFrame(() => subtabControllers.forEach((fn) => fn()));
+      }
+
+      setupSubTabs('assignments-tabs', 'assignments-pill-indicator');
+      setupSubTabs('fulfilling-tabs', 'fulfilling-pill-indicator');
+      window.addEventListener('resize', refreshAllSubtabIndicators);
+
+      // Apply Initial Section from URL Hash (or default to Introduction)
+      const initialSlug = window.location.hash.replace('#', '');
+      const initialIdx = Math.max(0, sectionMeta.findIndex((m) => m.slug === initialSlug));
+      applySectionUI(initialIdx, null);
+
+      // Ensure all legacy .reveal nodes stay visible inside single-section views
+      document.querySelectorAll('.reveal').forEach((el) => {
+        el.classList.remove('reveal-pending');
+        el.classList.add('is-visible');
+      });
 
       // Individual Drawer Toggles
       document.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-drawer-target]');
         if (!btn) return;
-        const drawer = document.getElementById(btn.dataset.drawerTarget);
-        if (!drawer) return;
-        const isOpen = drawer.classList.toggle('open');
+        const drawerEl = document.getElementById(btn.dataset.drawerTarget);
+        if (!drawerEl) return;
+        const isOpen = drawerEl.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(isOpen));
       });
 
-      // Global Expand All / Collapse All Button
+      // Global Expand / Collapse All Details Button (Header + Drawer)
       const toggleAllBtn = document.getElementById('toggle-all-btn');
-      if (toggleAllBtn) {
-        let allExpanded = false;
-        toggleAllBtn.addEventListener('click', () => {
-          allExpanded = !allExpanded;
-          document.querySelectorAll('[data-drawer-target]').forEach((btn) => {
-            const drawer = document.getElementById(btn.dataset.drawerTarget);
-            if (!drawer) return;
-            drawer.classList.toggle('open', allExpanded);
-            btn.setAttribute('aria-expanded', String(allExpanded));
+      const drawerToggleAllBtn = document.getElementById('drawer-toggle-all-btn');
+      let allExpanded = false;
+
+      function toggleAllDetails() {
+        allExpanded = !allExpanded;
+        document.querySelectorAll('[data-drawer-target]').forEach((btn) => {
+          const drawerEl = document.getElementById(btn.dataset.drawerTarget);
+          if (!drawerEl) return;
+          drawerEl.classList.toggle('open', allExpanded);
+          btn.setAttribute('aria-expanded', String(allExpanded));
+        });
+        if (toggleAllBtn) toggleAllBtn.textContent = allExpanded ? 'Collapse' : 'Expand';
+        if (drawerToggleAllBtn) drawerToggleAllBtn.textContent = allExpanded ? 'Collapse Notes' : 'Expand Notes';
+      }
+
+      if (toggleAllBtn) toggleAllBtn.addEventListener('click', toggleAllDetails);
+      if (drawerToggleAllBtn) drawerToggleAllBtn.addEventListener('click', () => { toggleAllDetails(); closeDrawer(); });
+
+      // Print / Save as PDF Buttons (Header + Drawer)
+      const printBtn = document.getElementById('print-btn');
+      const drawerPrintBtn = document.getElementById('drawer-print-btn');
+      if (printBtn) printBtn.addEventListener('click', () => window.print());
+      if (drawerPrintBtn) drawerPrintBtn.addEventListener('click', () => { closeDrawer(); setTimeout(() => window.print(), 260); });
+
+      // Compare Slide 1 & 2 Button Toggle (Section 4)
+      const compareGraphsBtn = document.getElementById('compare-graphs-btn');
+      const closeCompareGraphsBtn = document.getElementById('close-compare-graphs-btn');
+      const compareGraphsDrawer = document.getElementById('compare-graphs-drawer');
+
+      function setCompareGraphsOpen(open) {
+        if (!compareGraphsDrawer || !compareGraphsBtn) return;
+        compareGraphsDrawer.classList.toggle('open', open);
+        compareGraphsBtn.setAttribute('aria-expanded', String(open));
+        compareGraphsBtn.textContent = open ? 'Hide Comparison' : 'Compare Slide 1 & 2';
+        if (open) {
+          setTimeout(() => compareGraphsDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 140);
+        }
+      }
+
+      if (compareGraphsBtn) {
+        compareGraphsBtn.addEventListener('click', () => {
+          setCompareGraphsOpen(!compareGraphsDrawer.classList.contains('open'));
+        });
+      }
+      if (closeCompareGraphsBtn) {
+        closeCompareGraphsBtn.addEventListener('click', () => setCompareGraphsOpen(false));
+      }
+
+      // Goal 3-Statement Interactive Buttons -> Inline Detail + Syncs With Graph
+      const goalCardsWrap = document.getElementById('goal-cards');
+      const goalStmtDrawer = document.getElementById('goal-statement-drawer');
+      const goalStmtDetail = document.getElementById('goal-statement-detail');
+      let activeGoalStmt = null;
+
+      if (goalCardsWrap && goalStmtDrawer && goalStmtDetail) {
+        goalCardsWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('.goal-stmt-btn');
+          if (!btn) return;
+          const idx = Number(btn.dataset.goalStmt);
+          const item = goalStatements[idx];
+          if (!item) return;
+
+          if (activeGoalStmt === idx && goalStmtDrawer.classList.contains('open')) {
+            goalStmtDrawer.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.classList.remove('border-terracotta', 'bg-terracotta/5');
+            activeGoalStmt = null;
+            return;
+          }
+
+          activeGoalStmt = idx;
+          goalCardsWrap.querySelectorAll('.goal-stmt-btn').forEach((b) => {
+            const match = b === btn;
+            b.setAttribute('aria-expanded', String(match));
+            b.classList.toggle('border-terracotta', match);
+            b.classList.toggle('bg-terracotta/5', match);
           });
-          toggleAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+
+          goalStmtDetail.innerHTML = `
+            <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta mb-1">${item.title}</p>
+            <p class="text-sm font-medium text-charcoal leading-relaxed">${item.summary}</p>
+            <p class="text-sm text-muted leading-relaxed mt-2 pt-2 border-t border-sandBorder">${item.reflection}</p>
+          `;
+          goalStmtDrawer.classList.add('open');
+
+          // Also highlight corresponding step in the trajectory graph!
+          const syncStepBtn = document.querySelector(`.step-btn[data-step="${btn.dataset.syncStep}"]`);
+          if (syncStepBtn) syncStepBtn.click();
         });
       }
 
-      // Print / Save as PDF Button
-      const printBtn = document.getElementById('print-btn');
-      if (printBtn) {
-        printBtn.addEventListener('click', () => window.print());
+      // STRIDER Compact Pillar Toggle Buttons -> Inline Detail Drawer
+      const striderOverviewWrap = document.getElementById('strider-overview');
+      const striderPillarDrawer = document.getElementById('strider-pillar-drawer');
+      const striderPillarDetail = document.getElementById('strider-pillar-detail');
+      let activePillarIdx = null;
+
+      if (striderOverviewWrap && striderPillarDrawer && striderPillarDetail) {
+        striderOverviewWrap.addEventListener('click', (e) => {
+          const btn = e.target.closest('.strider-pillar-btn');
+          if (!btn) return;
+          const idx = Number(btn.dataset.pillarIdx);
+          const item = striderOverview[idx];
+          if (!item) return;
+
+          if (activePillarIdx === idx && striderPillarDrawer.classList.contains('open')) {
+            striderPillarDrawer.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.classList.remove('ring-2', 'ring-terracotta/40');
+            activePillarIdx = null;
+            return;
+          }
+
+          activePillarIdx = idx;
+          striderOverviewWrap.querySelectorAll('.strider-pillar-btn').forEach((b) => {
+            const match = b === btn;
+            b.setAttribute('aria-expanded', String(match));
+            b.classList.toggle('ring-2', match);
+            b.classList.toggle('ring-terracotta/40', match);
+          });
+
+          striderPillarDetail.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full ${item.accent === 'sage' ? 'bg-sage/12 text-sage' : 'bg-terracotta/12 text-terracotta'}">${item.tag}</span>
+                <h3 class="font-serif text-lg font-semibold text-charcoal">${item.title}</h3>
+                <p class="text-sm text-charcoal leading-relaxed">${item.summary}</p>
+                <p class="text-sm text-muted leading-relaxed pt-1">${item.detail}</p>
+              </div>
+              <button type="button" id="close-strider-pillar-btn" aria-label="Close pillar details" class="w-8 h-8 rounded-full border border-sandBorder bg-surfaceSoft text-muted hover:text-charcoal flex items-center justify-center shrink-0">×</button>
+            </div>
+          `;
+          striderPillarDrawer.classList.add('open');
+          const closeP = document.getElementById('close-strider-pillar-btn');
+          if (closeP) closeP.addEventListener('click', () => {
+            striderPillarDrawer.classList.remove('open');
+            activePillarIdx = null;
+            striderOverviewWrap.querySelectorAll('.strider-pillar-btn').forEach((b) => {
+              b.setAttribute('aria-expanded', 'false');
+              b.classList.remove('ring-2', 'ring-terracotta/40');
+            });
+          });
+        });
       }
 
       // Faculty Inline Edit & Reset Controls
@@ -3912,6 +5010,11 @@
           const pt = activePath.getPointAtLength(Math.max(0, Math.min(1, progress)) * len);
           dotEl.setAttribute('cx', pt.x.toFixed(1));
           dotEl.setAttribute('cy', pt.y.toFixed(1));
+          const rippleEl = document.getElementById('journey-dot-ripple');
+          if (rippleEl) {
+            rippleEl.setAttribute('cx', pt.x.toFixed(1));
+            rippleEl.setAttribute('cy', pt.y.toFixed(1));
+          }
         } catch (err) {}
       }
 
